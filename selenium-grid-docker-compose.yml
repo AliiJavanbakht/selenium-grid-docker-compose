@@ -1,0 +1,23 @@
+version: "3.3"
+services:
+  selenium-hub:
+    image: ghcr.io/qregistry/standard/selenium/hub:4.10.0
+    container_name: selenium-hub
+    ports:
+      - "4444:4444"
+
+  chrome:
+    image: ghcr.io/qregistry/standard/selenium/node-chrome:4.10.0
+    container_name: chrome-node
+
+  firefox:
+    image: ghcr.io/qregistry/standard/selenium/node-firefox:4.10.0
+    container_name: firefox-node
+
+  nginx:
+    image: ghcr.io/qregistry/standard/nginx:1.20.2-alpine
+    container_name: nginx-server
+    ports:
+      - "8081:80"
+    volumes:
+      - ./nginx/html:/usr/share/nginx/html
